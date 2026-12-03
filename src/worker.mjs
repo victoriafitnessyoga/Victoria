@@ -1,6 +1,7 @@
 // Worker for victoriafitness.vn (production name rough-night-ed55).
 // - 301 the apex host to www
 // - proxy POST /api/lead to the existing Apps Script webhook
+// - answer non-POST /api/* with 405 and X-Robots-Tag: noindex
 // - otherwise serve static assets, including the custom 404 page
 // Redirect bugs fail open to assets. Lead errors stay on /api/lead and do not
 // return the homepage.
@@ -12,14 +13,23 @@ export const LEAD_UPSTREAM =
 
 const MAX_LEAD_BYTES = 32_000;
 
-function json(data, status = 200) {
+function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      ...extraHeaders,
     },
   });
+}
+
+function isApiPath(pathname) {
+  return pathname === "/api" || pathname.startsWith("/api/");
+}
+
+function methodNotAllowed() {
+  return json({ ok: false, error: "method" }, 405, { "x-robots-tag": "noindex" });
 }
 
 function allowedUpstream(target) {
@@ -41,7 +51,7 @@ export function redirectFor(request) {
 }
 
 export async function forwardLead(request, fetchImpl = fetch) {
-  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  if (request.method !== "POST") return methodNotAllowed();
   const raw = await request.text();
   if (!raw || raw.length > MAX_LEAD_BYTES) return json({ ok: false, error: "payload" }, 400);
   let payload;
@@ -92,6 +102,7 @@ export async function handle(request, env, redirectFn = redirectFor, fetchImpl =
       return json({ ok: false, error: "upstream" }, 502);
     }
   }
+  if (request.method !== "POST" && isApiPath(url.pathname)) return methodNotAllowed();
   try {
     const target = redirectFn(request);
     if (target) return Response.redirect(target, 301);
