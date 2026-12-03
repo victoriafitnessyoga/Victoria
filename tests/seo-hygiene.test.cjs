@@ -45,7 +45,9 @@ test("public SEO files", () => {
   const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
   const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
   const missing = fs.readFileSync(path.join(root, "public/404.html"), "utf8");
-  assert.match(robots, /Sitemap: https:\/\/www\.victoriafitness\.vn\/sitemap\.xml/);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Disallow: \/api\/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/www\.victoriafitness\.vn\/sitemap\.xml$/m);
   assert.match(robots, /content signals/);
   assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/<\/loc>/);
   assert.match(llms, /213\/16 Nguyễn Gia Trí/);
