@@ -13,6 +13,12 @@ test("draft privacy page is linked and leaves legal placeholders", () => {
   assert.match(page, /CÔNG TY TNHH TRUNG TÂM THỂ DỤC THỂ HÌNH &amp; YOGA VICTORIA \(Victoria Fitness &amp; Yoga Center Company Limited\)/);
   assert.match(page, /Mã số doanh nghiệp\/MST: 0316335147/);
   assert.match(page, /Địa chỉ trụ sở: 213\/16 Nguyễn Gia Trí, Phường 25, Quận Bình Thạnh, TP\. Hồ Chí Minh/);
+  assert.equal((page.match(/Nguyễn Gia Trí/g) || []).length, 1);
+  assert.equal(page.includes("213/16 Nguyễn Gia Trí, P.25, Q. Bình Thạnh"), false);
+  assert.match(page, /329–331 Lê Quang Định, P\.5, Q\. Bình Thạnh/);
+  assert.match(page, /168B Bùi Thị Xuân, P\. Phạm Ngũ Lão, Q\.1/);
+  assert.match(page, /Bản ngày 09\/12\/2026/);
+  assert.match(page, /Ngày cập nhật: 09\/12\/2026\./);
   assert.equal((page.match(/mailto:info@victoriafitness\.vn/g) || []).length, 2);
   assert.match(page, /tối đa 24 tháng kể từ lần liên hệ gần nhất/);
   assert.match(page, /1900 299 991/);

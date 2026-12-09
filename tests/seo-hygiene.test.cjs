@@ -21,7 +21,15 @@ test("homepage SEO tags use only published locations", () => {
   assert.match(html, /type="application\/ld\+json"/);
   assert.equal((html.match(/"@type": "Question"/g) || []).length, 7);
   assert.match(html, /"@type": \[\s*"HealthClub",\s*"ExerciseGym"/);
-  assert.match(html, /213\/16 Nguyễn Gia Trí, P\.25/);
+  assert.equal((html.match(/"@type": \[\s*"HealthClub",\s*"ExerciseGym"/g) || []).length, 2);
+  assert.match(html, /Victoria Fitness Lê Quang Định/);
+  assert.match(html, /Victoria Fitness Bùi Thị Xuân/);
+  assert.match(html, /Hiện Victoria có các chi nhánh tại Lê Quang Định và Bùi Thị Xuân\./);
+  assert.match(html, /activateBranch\("le-quang-dinh"\)/);
+  assert.equal(html.includes("Nguyễn Gia Trí"), false);
+  assert.equal(html.includes("nguyen-gia-tri"), false);
+  assert.equal(html.includes("3 chi nhánh"), false);
+  assert.equal(html.includes("Ba chi nhánh"), false);
 });
 
 test("worker redirects apex and fails open to assets", async () => {
@@ -50,7 +58,13 @@ test("public SEO files", () => {
   assert.match(robots, /^Sitemap: https:\/\/www\.victoriafitness\.vn\/sitemap\.xml$/m);
   assert.match(robots, /content signals/);
   assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/<\/loc>/);
-  assert.match(llms, /213\/16 Nguyễn Gia Trí/);
+  assert.match(llms, /có 2 chi nhánh tại TP\.HCM/);
+  assert.match(llms, /ở cả hai chi nhánh/);
+  assert.match(llms, /Lê Quang Định, Quận Bình Thạnh/);
+  assert.match(llms, /Bùi Thị Xuân, Quận 1/);
+  assert.equal(llms.includes("Nguyễn Gia Trí"), false);
+  assert.equal(llms.includes("nguyen-gia-tri"), false);
+  assert.equal(llms.includes("3 chi nhánh"), false);
   assert.match(llms, /9\.420\.000đ/);
   assert.match(llms, /28\.600\.000đ/);
   assert.match(llms, /1900 299 991/);
