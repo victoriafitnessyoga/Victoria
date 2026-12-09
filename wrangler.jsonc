@@ -3,6 +3,7 @@
   "name": "rough-night-ed55",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-10-12",
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
