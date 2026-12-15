@@ -15,7 +15,8 @@ test("homepage SEO tags use only published locations", () => {
   assert.match(html, /property="og:url" content="https:\/\/www\.victoriafitness\.vn\/"/);
   assert.match(html, /1445114913415739/);
   assert.match(html, /DB0G8JJC77U5SC4FO7I0/);
-  assert.match(html, /từ 499k/);
+  assert.match(html, /class="course-price">từ 499k\/tháng</);
+  assert.equal(html.replaceAll("từ 499k/tháng", "").includes("từ 499k"), false);
   assert.equal(html.includes("9.420.000"), false);
   assert.equal(html.includes("28.600.000"), false);
   assert.equal(html.includes("785.000"), false);
@@ -73,7 +74,8 @@ test("public SEO files", () => {
   assert.equal(llms.includes("Nguyễn Gia Trí"), false);
   assert.equal(llms.includes("nguyen-gia-tri"), false);
   assert.equal(llms.includes("3 chi nhánh"), false);
-  assert.match(llms, /từ 499k/);
+  assert.match(llms, /từ 499k\/tháng/);
+  assert.equal(llms.replaceAll("từ 499k/tháng", "").includes("từ 499k"), false);
   assert.equal(llms.includes("9.420.000đ"), false);
   assert.equal(llms.includes("28.600.000đ"), false);
   assert.equal(llms.includes("299.000đ"), false);
