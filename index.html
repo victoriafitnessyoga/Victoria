@@ -1741,6 +1741,12 @@
       margin-bottom: 8px;
     }
 
+    .course-price {
+      font-family: var(--accent-font);
+      font-style: italic;
+      font-weight: 700;
+    }
+
     .course-fact span {
       color: rgba(255, 255, 255, .78);
       font-size: 14px;
@@ -3204,22 +3210,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Platinum 9.420.000đ bao gồm những quyền lợi nào?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Platinum có thời hạn 12 tháng. Hội viên được check-in tại tất cả chi nhánh Victoria và có sẵn bộ khăn lớn và nhỏ."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Platinum được tập luyện ở đâu?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Platinum áp dụng check-in toàn hệ thống Victoria. Hiện Victoria có các chi nhánh tại Lê Quang Định và Bùi Thị Xuân."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Hai buổi trải nghiệm HLV 1:1 gồm những nội dung gì?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -3228,7 +3218,7 @@
         },
         {
           "@type": "Question",
-          "name": "Gói trải nghiệm Gym 299.000đ được áp dụng như thế nào?",
+          "name": "Gói trải nghiệm Gym được áp dụng như thế nào?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Gói dành cho hội viên mới, có hiệu lực trong 30 ngày và được áp dụng một lần. Quyền lợi chỉ áp dụng tại khu vực Gym."
@@ -3272,7 +3262,7 @@
         <picture><source type="image/avif" srcset="assets/responsive/victoria-logo-dark-480.avif 480w" sizes="178px"><source type="image/webp" srcset="assets/responsive/victoria-logo-dark-480.webp 480w" sizes="178px"><img data-responsive="true" class="brand-logo" src="assets/victoria-logo-dark.png" width="3269" height="649" alt="Victoria Fitness" decoding="async"></picture>
       </a>
       <div class="nav-links">
-        <a href="#membership">Gói hội viên</a>
+        <a href="#membership">Không gian tập</a>
         <a href="#khoa-9-tuan">Khóa 9 tuần</a>
         <a href="#pt">PT 1:1</a>
         <a href="#he-thong">Chi nhánh</a>
@@ -3299,7 +3289,7 @@
           <p class="hero-copy"><span>Victoria xây dựng môi trường tập luyện ổn định, có HLV hỗ trợ.</span><span>Nhiều hình thức tập giúp bạn dễ bắt đầu, duy trì đều đặn và theo đuổi mục tiêu lâu dài.</span></p>
           <div class="hero-actions">
             <a class="btn primary" href="#dang-ky">Nhận tư vấn</a>
-            <a class="btn light" href="#membership">Xem quyền lợi hội viên</a>
+            <a class="btn light" href="#membership">Xem không gian tập</a>
           </div>
         </div>
         <section class="trust-proof" aria-label="Bằng chứng uy tín của Victoria">
@@ -3315,7 +3305,7 @@
     <section id="membership" class="membership-table-section">
       <div class="shell">
         <div class="section-head">
-          <div class="eyebrow product-eyebrow">Membership</div>
+          <div class="eyebrow product-eyebrow">Không gian tập</div>
           <h2>Chọn cách tập phù hợp với nhu cầu của bạn</h2>
         </div>
 
@@ -3334,67 +3324,14 @@
           </div>
         </section>
 
-        <div class="package-grid annual-package-grid">
-          <article class="package-card">
-            <span class="package-badge">Linh hoạt hơn</span>
-            <h3>Platinum</h3>
-            <span class="package-duration">Tập luyện toàn hệ thống</span>
-            <div class="package-price"><strong>9.420.000đ<span>/năm</span></strong></div>
-            <p class="package-fit"><b>Dành cho bạn nếu:</b> Bạn muốn linh hoạt chọn chi nhánh Victoria để tập luyện.</p>
-            <ul class="package-list">
-              <li>Check-in toàn hệ thống</li>
-              <li>Bộ khăn lớn và nhỏ</li>
-            </ul>
-            <a class="btn dark" href="#dang-ky">Tìm hiểu Platinum</a>
-          </article>
-          <article class="package-card">
-            <span class="package-badge">Đặc quyền cao cấp</span>
-            <h3>Ruby</h3>
-            <span class="package-duration">Đặc quyền hội viên cao cấp</span>
-            <div class="package-price"><strong>28.600.000đ<span>/năm</span></strong></div>
-            <p class="package-fit"><b>Dành cho bạn nếu:</b> Bạn ưu tiên trải nghiệm riêng tư và nhiều đặc quyền hơn khi tập luyện.</p>
-            <ul class="package-list">
-              <li>Check-in toàn hệ thống</li>
-              <li>Tủ đồ riêng</li>
-              <li>Khăn riêng</li>
-              <li>Tặng 10 buổi PT 1:1</li>
-              <li>Quyền lợi dành cho khách đi cùng</li>
-            </ul>
-            <a class="btn dark" href="#dang-ky">Tìm hiểu Ruby</a>
-          </article>
-        </div>
-
-        <aside class="trial-offer" aria-label="Tư vấn trải nghiệm Gym trước khi chọn gói năm">
+        <aside class="trial-offer" aria-label="Tư vấn trải nghiệm Gym">
           <div>
             <span class="package-badge">Gói trải nghiệm</span>
-            <h3>Bạn còn phân vân nên đăng ký gói dài hạn?</h3>
+            <h3>Muốn làm quen với phòng tập trước?</h3>
             <p>Nếu bạn muốn làm quen với phòng tập trước khi quyết định, Victoria có lựa chọn trải nghiệm dành cho hội viên mới.</p>
           </div>
           <a class="btn dark" href="#bottomForm">Tư vấn gói trải nghiệm</a>
         </aside>
-
-        <div class="membership-compare mobile-collapsible" id="membership-compare">
-          <div class="compare-title-row">
-            <div><div class="eyebrow">So sánh gói hội viên</div><h3>Đối chiếu quyền lợi theo nhu cầu tập luyện.</h3></div>
-          </div>
-          <div class="table-scroll">
-            <table class="compare-table" aria-label="Bảng so sánh quyền lợi hai gói hội viên">
-              <thead><tr><th>Quyền lợi</th><th>Platinum</th><th>Ruby</th></tr></thead>
-              <tbody>
-                <tr><td>Giá trọn năm</td><td>9.420.000đ</td><td>28.600.000đ</td></tr>
-                <tr><td>Quy đổi theo tháng</td><td>785.000đ</td><td>≈ 2.384.000đ</td></tr>
-                <tr><td>Tập luyện toàn hệ thống</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
-                <tr><td>Chi nhánh và số lượt check-in</td><td>Check-in toàn hệ thống</td><td>Check-in toàn hệ thống</td></tr>
-                <tr><td>Bộ khăn lớn và nhỏ</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
-                <tr><td>Tủ đồ riêng</td><td><span class="no">—</span></td><td><span class="check">✓</span></td></tr>
-                <tr><td>Khăn riêng</td><td><span class="no">—</span></td><td><span class="check">✓</span></td></tr>
-                <tr><td>PT 1:1 tặng kèm</td><td><span class="no">—</span></td><td>10 buổi PT 1:1</td></tr>
-                <tr><td>Số khách đi cùng và lượt mỗi tháng</td><td><span class="no">—</span></td><td>Dẫn thêm 1 người bạn mỗi tháng</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="compare-note"><strong>Lưu ý:</strong> Mức quy đổi theo tháng dùng để so sánh tổng quan; giá năm và điều kiện thanh toán áp dụng theo từng gói.</p>
-        </div>
 
         <div class="inline-cta" style="margin-top:28px">
           <a class="btn primary" href="#dang-ky">Nhận tư vấn</a>
@@ -3426,6 +3363,7 @@
             <div class="course-title-block"><div class="eyebrow product-eyebrow">Khóa tập luyện 9 tuần</div><h2><span>9 tuần để xây lại</span><span>một nhịp tập rõ ràng</span></h2></div>
             <p>Không cần tự nghĩ hôm nay tập gì hay tập bao nhiêu là đủ. Khóa 9 tuần được tổ chức theo nhóm nhỏ 3–5 người, kết hợp Bodyweight–Kettlebell hoặc Boxing và có HLV theo sát trong từng buổi.</p>
             <div class="course-facts">
+              <div class="course-fact"><b class="course-price">từ 499k</b><span>Khóa tập luyện 9 tuần.</span></div>
               <div class="course-fact"><b>3–5 người / lớp</b><span>Đủ không khí để tập vui nhưng HLV vẫn quan sát được kỹ thuật.</span></div>
               <div class="course-fact"><b>3 buổi / tuần</b><span>Một lịch tập rõ ràng để dễ duy trì.</span></div>
               <div class="course-fact"><b>5 khung giờ</b><span>Dễ chọn ca theo lịch sinh hoạt.</span></div>
@@ -3488,7 +3426,7 @@
             <p>Từ Boxing, Kettlebell đến những khoảnh khắc tập cùng nhóm nhỏ — xem các video thực tế để hình dung rõ hơn trải nghiệm trước khi đăng ký.</p>
           </div>
           <div class="course-video-grid" aria-label="Video trải nghiệm khóa 9 tuần">
-            <figure class="course-video-card"><button class="course-video-placeholder" type="button" data-video-slot="boxing" data-tiktok-url="https://www.tiktok.com/@victoriafitnessyoga/video/7662619080523926802" aria-label="Phát video Tập cùng HLV chỉ từ 350K mỗi buổi"><picture><source type="image/avif" srcset="assets/responsive/thumb-course-01-480.avif 480w, assets/responsive/thumb-course-01-768.avif 768w" sizes="(max-width: 780px) 62vw, 264px"><source type="image/webp" srcset="assets/responsive/thumb-course-01-480.webp 480w, assets/responsive/thumb-course-01-768.webp 768w" sizes="(max-width: 780px) 62vw, 264px"><img data-responsive="true" src="assets/thumb-course-01.jpg" width="1080" height="1920" alt="Thumbnail TikTok Tập cùng HLV chỉ từ 350K mỗi buổi" loading="lazy" decoding="async"></picture><span><i aria-hidden="true"></i></span></button><figcaption>Tập cùng HLV chỉ từ 350K/buổi</figcaption></figure>
+            <figure class="course-video-card"><button class="course-video-placeholder" type="button" data-video-slot="boxing" data-tiktok-url="https://www.tiktok.com/@victoriafitnessyoga/video/7662619080523926802" aria-label="Phát video Tập cùng HLV"><picture><source type="image/avif" srcset="assets/responsive/course-method-boxing-480.avif 480w, assets/responsive/course-method-boxing-768.avif 768w" sizes="(max-width: 780px) 62vw, 264px"><source type="image/webp" srcset="assets/responsive/course-method-boxing-480.webp 480w, assets/responsive/course-method-boxing-768.webp 768w" sizes="(max-width: 780px) 62vw, 264px"><img data-responsive="true" src="assets/course-method-boxing.jpg" width="944" height="1666" alt="Hội viên tập Boxing cùng HLV Victoria" loading="lazy" decoding="async"></picture><span><i aria-hidden="true"></i></span></button><figcaption>Tập cùng HLV</figcaption></figure>
             <figure class="course-video-card"><button class="course-video-placeholder" type="button" data-video-slot="bodyweight-kettlebell" data-tiktok-url="https://www.tiktok.com/@victoriafitnessyoga/video/7642166648614669588" aria-label="Phát video Tập theo nhóm, thêm vui, thêm động lực"><picture><source type="image/avif" srcset="assets/responsive/thumb-course-02-480.avif 480w, assets/responsive/thumb-course-02-768.avif 768w" sizes="(max-width: 780px) 62vw, 264px"><source type="image/webp" srcset="assets/responsive/thumb-course-02-480.webp 480w, assets/responsive/thumb-course-02-768.webp 768w" sizes="(max-width: 780px) 62vw, 264px"><img data-responsive="true" src="assets/thumb-course-02.jpg" width="1080" height="1920" alt="Thumbnail TikTok Tập theo nhóm, thêm vui, thêm động lực" loading="lazy" decoding="async"></picture><span><i aria-hidden="true"></i></span></button><figcaption>Tập theo nhóm – thêm vui – thêm động lực</figcaption></figure>
             <figure class="course-video-card"><button class="course-video-placeholder" type="button" data-video-slot="coach" data-tiktok-url="https://www.tiktok.com/@victoriafitnessyoga/video/7664479463618497813" aria-label="Phát video Bodyweight và Kettlebell là tập gì"><picture><source type="image/avif" srcset="assets/responsive/thumb-course-03-480.avif 480w, assets/responsive/thumb-course-03-768.avif 768w" sizes="(max-width: 780px) 62vw, 264px"><source type="image/webp" srcset="assets/responsive/thumb-course-03-480.webp 480w, assets/responsive/thumb-course-03-768.webp 768w" sizes="(max-width: 780px) 62vw, 264px"><img data-responsive="true" src="assets/thumb-course-03.jpg" width="1080" height="1920" alt="Thumbnail TikTok Bodyweight và Kettlebell là tập gì" loading="lazy" decoding="async"></picture><span><i aria-hidden="true"></i></span></button><figcaption>Bodyweight – Kettlebell là tập gì?</figcaption></figure>
             <figure class="course-video-card"><button class="course-video-placeholder" type="button" data-video-slot="small-group" data-tiktok-url="https://www.tiktok.com/@victoriafitnessyoga/video/7637833797857316116" aria-label="Phát video Cân nặng làm bạn áp lực"><picture><source type="image/avif" srcset="assets/responsive/thumb-course-04-480.avif 480w, assets/responsive/thumb-course-04-768.avif 768w" sizes="(max-width: 780px) 62vw, 264px"><source type="image/webp" srcset="assets/responsive/thumb-course-04-480.webp 480w, assets/responsive/thumb-course-04-768.webp 768w" sizes="(max-width: 780px) 62vw, 264px"><img data-responsive="true" src="assets/thumb-course-04.jpg" width="1080" height="1920" alt="Thumbnail TikTok Cân nặng làm bạn áp lực" loading="lazy" decoding="async"></picture><span><i aria-hidden="true"></i></span></button><figcaption>Cân nặng làm bạn áp lực?</figcaption></figure>
@@ -3726,7 +3664,7 @@
         <div class="faq-intro">
           <div class="eyebrow eyebrow-framed">Trước khi bạn bắt đầu</div>
           <h2>Một vài điều bạn có thể muốn biết trước</h2>
-          <p>Thông tin về Platinum, Ruby, gói trải nghiệm Gym, khóa 9 tuần và các hình thức tập tại Victoria.</p>
+          <p>Thông tin về trải nghiệm Gym, khóa 9 tuần và các hình thức tập tại Victoria.</p>
           <aside class="faq-contact">
             <h3>Vẫn còn câu hỏi?</h3>
             <p>Chat trực tiếp với Victoria để được tư vấn theo mục tiêu của bạn.</p>
@@ -3737,31 +3675,23 @@
         <div>
           <div class="faq-list">
             <article class="faq-item is-open">
-              <button class="faq-question" type="button" aria-expanded="true"><span class="faq-number">01</span><span>Platinum 9.420.000đ bao gồm những quyền lợi nào?</span><span class="faq-icon" aria-hidden="true"></span></button>
-              <div class="faq-answer"><div><p>Platinum có thời hạn 12 tháng. Hội viên được check-in tại tất cả chi nhánh Victoria và có sẵn bộ khăn lớn và nhỏ.</p></div></div>
-            </article>
-            <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">02</span><span>Platinum được tập luyện ở đâu?</span><span class="faq-icon" aria-hidden="true"></span></button>
-              <div class="faq-answer"><div><p>Platinum áp dụng check-in toàn hệ thống Victoria. Hiện Victoria có các chi nhánh tại Lê Quang Định và Bùi Thị Xuân.</p></div></div>
-            </article>
-            <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">03</span><span>Hai buổi trải nghiệm HLV 1:1 gồm những nội dung gì?</span><span class="faq-icon" aria-hidden="true"></span></button>
+              <button class="faq-question" type="button" aria-expanded="true"><span class="faq-number">01</span><span>Hai buổi trải nghiệm HLV 1:1 gồm những nội dung gì?</span><span class="faq-icon" aria-hidden="true"></span></button>
               <div class="faq-answer"><div><p>HLV tìm hiểu mục tiêu, đánh giá nền tảng ban đầu, hướng dẫn kỹ thuật cơ bản và gợi ý cách tập theo thể trạng.</p></div></div>
             </article>
             <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">04</span><span>Gói trải nghiệm Gym 299.000đ được áp dụng như thế nào?</span><span class="faq-icon" aria-hidden="true"></span></button>
+              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">02</span><span>Gói trải nghiệm Gym được áp dụng như thế nào?</span><span class="faq-icon" aria-hidden="true"></span></button>
               <div class="faq-answer"><div><p>Gói dành cho hội viên mới, có hiệu lực trong 30 ngày và được áp dụng một lần. Quyền lợi chỉ áp dụng tại khu vực Gym.</p></div></div>
             </article>
             <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">05</span><span>Khóa 9 tuần gồm những phương pháp tập và cách theo dõi nào?</span><span class="faq-icon" aria-hidden="true"></span></button>
+              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">03</span><span>Khóa 9 tuần gồm những phương pháp tập và cách theo dõi nào?</span><span class="faq-icon" aria-hidden="true"></span></button>
               <div class="faq-answer"><div><p>Hội viên tập theo nhóm nhỏ với Boxing, Bodyweight và Kettlebell. HLV hướng dẫn kỹ thuật, điều chỉnh cường độ theo thể trạng và theo dõi tiến độ bằng InBody cùng đánh giá vận động trong suốt lộ trình.</p></div></div>
             </article>
             <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">06</span><span>Mức hoàn thành 80% mục tiêu của khóa 9 tuần được xác định ra sao?</span><span class="faq-icon" aria-hidden="true"></span></button>
+              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">04</span><span>Mức hoàn thành 80% mục tiêu của khóa 9 tuần được xác định ra sao?</span><span class="faq-icon" aria-hidden="true"></span></button>
               <div class="faq-answer"><div><p>Mục tiêu và các chỉ số theo dõi được hội viên thống nhất cùng HLV khi bắt đầu. Cuối khóa, Victoria đo InBody và đánh giá lại tiến độ để đối chiếu với mốc mục tiêu ban đầu.</p></div></div>
             </article>
             <article class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">07</span><span>Nếu tập đều nhưng chưa đạt 80% mục tiêu sau 9 tuần thì sao?</span><span class="faq-icon" aria-hidden="true"></span></button>
+              <button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">05</span><span>Nếu tập đều nhưng chưa đạt 80% mục tiêu sau 9 tuần thì sao?</span><span class="faq-icon" aria-hidden="true"></span></button>
               <div class="faq-answer"><div><p>Hội viên tham gia đầy đủ lộ trình theo lịch đã đăng ký, tuân thủ hướng dẫn của chương trình nhưng kết quả cuối khóa chưa đạt 80% mục tiêu đã thống nhất sẽ được hỗ trợ tập lại miễn phí theo chính sách khóa 9 tuần. Điều kiện được xác nhận qua lịch tham gia và kết quả đánh giá đầu–cuối khóa.</p></div></div>
             </article>
           </div>
@@ -3801,7 +3731,7 @@
               <div class="form-grid">
                 <label><span class="sr-only">Họ và tên</span><input class="field" id="bottomName" name="bottomName" type="text" placeholder="Họ và tên" autocomplete="name" required></label>
                 <label><span class="sr-only">Số điện thoại</span><input class="field" id="bottomPhone" name="bottomPhone" type="tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="numeric" pattern="(?:0[35789][0-9]{8}|\+84[35789][0-9]{8})" title="Nhập số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09" required></label>
-                <label><span class="sr-only">Bạn đang quan tâm</span><select class="field" id="bottomInterest" name="bottomInterest" required><option value="" selected disabled>Bạn đang quan tâm</option><option>Platinum</option><option>Ruby</option><option>Khóa tập luyện 9 tuần</option><option>PT 1:1</option><option>Chưa rõ, cần tư vấn</option></select></label>
+                <label><span class="sr-only">Bạn đang quan tâm</span><select class="field" id="bottomInterest" name="bottomInterest" required><option value="" selected disabled>Bạn đang quan tâm</option><option>Khóa tập luyện 9 tuần</option><option>PT 1:1</option><option>Chưa rõ, cần tư vấn</option></select></label>
                 <label><span class="sr-only">Chi nhánh</span><select class="field" id="bottomBranch" name="bottomBranch" required><option value="" selected disabled>Chi nhánh</option><option>Lê Quang Định</option><option>Bùi Thị Xuân</option><option>Cần Victoria tư vấn</option></select></label>
                 <label><span class="sr-only">Mục tiêu tập luyện</span><select class="field" id="bottomGoal" name="bottomGoal" required><option value="" selected disabled>Mục tiêu tập luyện</option><option>Giảm cân</option><option>Tăng cơ · cải thiện vóc dáng</option><option>Cải thiện sức khỏe</option><option>Tập luyện cùng HLV 1:1</option><option>Trải nghiệm Gym trước</option></select></label>
               </div>
@@ -4176,7 +4106,6 @@
     });
 
     const carouselConfigs = [
-      [".annual-package-grid", ".package-card", "Gói hội viên"],
       [".course-video-grid", ".course-video-card", "Video khóa 9 tuần"],
       [".pt-photo-track", ".pt-photo-card", "Ảnh PT 1:1"],
       [".amenities-gallery-track", ".gallery-card", "Ảnh tiện ích"],
