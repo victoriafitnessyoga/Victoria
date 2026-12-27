@@ -1,5 +1,6 @@
 // Worker for victoriafitness.vn (production name rough-night-ed55).
-// - 301 the apex host to www
+// - 301 any http:// request on apex or www to https://www.victoriafitness.vn
+// - 301 https apex host to www
 // - proxy POST /api/lead to the existing Apps Script webhook
 // - answer non-POST /api/* with 405 and X-Robots-Tag: noindex
 // - otherwise serve static assets, including the custom 404 page
@@ -44,7 +45,12 @@ function allowedUpstream(target) {
 
 export function redirectFor(request) {
   const url = new URL(request.url);
-  if (url.hostname !== APEX_HOST) return null;
+  const isCanonicalHost = url.hostname === CANONICAL_HOST;
+  const isApexHost = url.hostname === APEX_HOST;
+  if (!isCanonicalHost && !isApexHost) return null;
+  const needsHttps = url.protocol === "http:";
+  const needsWww = isApexHost;
+  if (!needsHttps && !needsWww) return null;
   url.hostname = CANONICAL_HOST;
   url.protocol = "https:";
   return url.toString();
