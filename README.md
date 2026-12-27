@@ -20,7 +20,7 @@ Cloudflare Workers Builds configuration:
 The build copies `index.html`, `assets/`, and `public/` into `dist/`.
 `public/` holds `robots.txt`, `sitemap.xml`, `llms.txt`, the 404 page, the favicon,
 and static pages such as `/chinh-sach-bao-mat`, `/phong-gym-quan-1`,
-`/phong-gym-binh-thanh`, and `/khoa-tap-9-tuan`.
+and `/phong-gym-binh-thanh`.
 `src/worker.mjs` runs before static assets and 301-redirects any `http://`
 request on `victoriafitness.vn` or `www.victoriafitness.vn`, plus HTTPS apex
 requests, to `https://www.victoriafitness.vn` while keeping the path and query.

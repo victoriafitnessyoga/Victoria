@@ -66,6 +66,7 @@
     }(window, document, "ttq");
   </script>
   <!-- TikTok Pixel Code End -->
+  <link rel="preload" as="image" href="/assets/branch-bui-thi-xuan-01.jpg">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <style>
     :root {
@@ -85,7 +86,6 @@
       --shadow: 0 18px 44px rgba(20, 20, 20, .18);
     }
     * { box-sizing: border-box; }
-    picture { display: contents; }
     html, body { max-width: 100%; overflow-x: clip; }
     html { scroll-behavior: smooth; }
     body {
@@ -96,16 +96,14 @@
       background: var(--paper);
       line-height: 1.55;
     }
-    img { display: block; max-width: 100%; height: auto; }
+    img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     input, select, button, textarea { font: inherit; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
+      outline: 3px solid var(--gold); outline-offset: 3px;
     }
     h1, h2, h3 { font-family: var(--heading-font); font-weight: 600; color: var(--ink); line-height: 1.24; margin: 0 0 12px; }
-    h1 { font-size: clamp(30px, 5vw, 48px); }
-    h2 { font-size: clamp(24px, 3.4vw, 36px); }
+    h2 { font-size: clamp(26px, 3.2vw, 38px); }
     h3 { font-size: 22px; }
     p { margin: 0 0 14px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -116,9 +114,9 @@
       border-bottom: 1px solid rgba(222, 211, 189, .8);
       backdrop-filter: blur(14px);
     }
-    .nav { position: relative; min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand-logo { width: 178px; height: auto; max-height: 42px; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .nav { position: relative; min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand-logo { width: 178px; height: auto; max-height: 36px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; font-weight: 500; }
     .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); }
     .nav .btn { white-space: nowrap; }
@@ -129,57 +127,124 @@
     }
     .btn.primary { background: var(--gold); color: var(--ink); box-shadow: 0 12px 28px rgba(217, 184, 71, .25); }
     .btn.dark { background: var(--ink); color: var(--white); }
-    .hero { padding: 36px 0 28px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; width: fit-content; max-width: 100%; align-items: center;
-      padding: 8px 12px; border: 1px solid rgba(169, 130, 18, .62); border-radius: 999px;
-      background: rgba(217, 184, 71, .12); color: var(--gold-dark); font-size: 14px; font-weight: 800; margin-bottom: 14px;
+    .btn.glass {
+      border: 1px solid rgba(255,255,255,.46);
+      color: var(--white);
+      background: rgba(255,255,255,.08);
     }
-    .hero-copy { color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .hero-photo { overflow: hidden; border-radius: 12px; background: var(--ink); min-height: 280px; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
-    .facts { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 8px 0 0; }
-    .fact { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
-    .fact b { display: block; color: var(--gold-dark); font-size: 12px; text-transform: uppercase; margin-bottom: 6px; }
-    .fact span, .fact a { color: var(--ink); font-weight: 700; }
-    section.block { padding: 56px 0; }
-    .section-head { max-width: 760px; margin-bottom: 24px; }
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      padding: 118px 0 42px;
+      color: var(--white);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+    }
+    .hero-media { position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none; }
+    .hero-media picture, .hero-media img { display: block; width: 100%; height: 100%; }
+    .hero-media img { object-fit: cover; object-position: center center; }
+    .hero::before, .hero::after { content: ""; position: absolute; inset: 0; }
+    .hero::before {
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(20,20,20,.96) 0%, rgba(20,20,20,.78) 46%, rgba(20,20,20,.22) 100%);
+    }
+    .hero::after {
+      z-index: 1; top: auto; height: 18%;
+      background: linear-gradient(180deg, rgba(20,20,20,0), var(--paper));
+    }
+    .hero-grid { position: relative; z-index: 2; }
+    .hero-copy-block { max-width: 720px; }
+    .deal {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .deal::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    .hero h1 {
+      max-width: none;
+      margin: 16px 0 16px;
+      color: var(--white);
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.16;
+      font-weight: 600;
+    }
+    .hero h1 span { display: block; white-space: nowrap; }
+    .hero-lead { max-width: 540px; color: rgba(255,255,255,.82); font-size: 17px; line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .info-bar {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: rgba(20,20,20,.58);
+      border: 1px solid rgba(217,184,71,.28);
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+    .info-bar article { padding: 22px 24px; border-right: 1px solid rgba(255,255,255,.12); }
+    .info-bar article:last-child { border-right: 0; }
+    .info-bar b { display: block; margin-bottom: 8px; color: var(--gold); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    .info-bar span, .info-bar a { color: var(--white); font-weight: 700; line-height: 1.4; }
+    section.block { padding: 72px 0; }
+    .section-head { max-width: 760px; margin-bottom: 28px; }
     .section-head p { color: var(--muted); }
-    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .photo-card { margin: 0; overflow: hidden; border-radius: 10px; background: var(--ink); border: 1px solid var(--line); }
-    .photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .photo-card.portrait img { aspect-ratio: 3 / 4; object-fit: cover; }
-    .photo-card figcaption { padding: 10px 12px 12px; background: var(--white); color: var(--muted); font-size: 13px; }
-    .amenity-grid, .program-grid, .course-facts, .schedule-grid { display: grid; gap: 12px; }
-    .amenity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .amenity-item, .program-card, .course-fact, .schedule-chip {
-      padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--white);
+    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .photo-card {
+      margin: 0; overflow: hidden; border-radius: 12px; background: var(--white);
+      border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(20,20,20,.05);
     }
-    .amenity-item b, .program-card b, .course-fact b, .schedule-chip strong { display: block; color: var(--ink); margin-bottom: 6px; }
-    .amenity-item span, .program-card span, .course-fact span { color: var(--muted); font-size: 14px; }
+    .photo-frame { aspect-ratio: 4 / 3; overflow: hidden; background: #ece7dc; }
+    .photo-frame picture, .photo-frame img { display: block; width: 100%; height: 100%; }
+    .photo-frame img { object-fit: cover; object-position: center; }
+    .photo-card.storefront .photo-frame img { object-position: center 30%; }
+    .photo-card figcaption { padding: 12px 14px 14px; background: var(--white); color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .amenity-grid, .program-grid, .course-facts { display: grid; gap: 14px; }
+    .amenity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .amenity-item {
+      min-height: 132px; padding: 20px 20px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--white);
+      box-shadow: 0 8px 22px rgba(20,20,20,.04);
+    }
+    .amenity-item::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 14px; border-radius: 999px; background: var(--gold); }
+    .amenity-item b { display: block; margin-bottom: 8px; color: var(--ink); }
+    .amenity-item span { color: var(--muted); font-size: 14px; }
     .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .program-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
-    .course-panel { padding: 24px; border-radius: 12px; background: var(--ink); color: var(--white); }
-    .course-panel h2, .course-panel h3 { color: var(--white); }
+    .program-card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+      box-shadow: 0 14px 32px rgba(20,20,20,.07);
+    }
+    .program-frame { aspect-ratio: 16 / 10; overflow: hidden; background: #ece7dc; }
+    .program-frame picture, .program-frame img { display: block; width: 100%; height: 100%; }
+    .program-frame img { object-fit: cover; object-position: center; }
+    .program-card .copy { padding: 20px 22px 22px; }
+    .program-card b { display: block; margin-bottom: 8px; color: var(--ink); font-size: 22px; }
+    .program-card span { color: var(--muted); font-size: 15px; }
+    .course-panel { padding: 32px; border-radius: 14px; background: var(--ink); color: var(--white); }
+    .course-panel h2 { color: var(--white); }
     .course-panel p { color: rgba(255,255,255,.74); }
-    .course-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0; }
-    .course-fact { background: rgba(255,255,255,.06); border-color: rgba(217,184,71,.28); }
-    .course-fact b { color: var(--gold); }
-    .course-fact span { color: rgba(255,255,255,.72); }
+    .course-kicker { display: inline-flex; margin-bottom: 12px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .course-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 22px; }
+    .course-fact { padding: 16px; border: 1px solid rgba(217,184,71,.28); border-radius: 10px; background: rgba(255,255,255,.06); }
+    .course-fact b { display: block; color: var(--gold); margin-bottom: 6px; }
+    .course-fact span { color: rgba(255,255,255,.72); font-size: 14px; }
     .course-price { font-size: 22px; }
-    .schedule-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .schedule-chip { text-align: center; }
-    .other-branch { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
-    .contact { padding-bottom: 72px; }
-    .contact-card { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: 0 10px 26px rgba(20,20,20,.06); }
-    .lead-form { display: grid; gap: 12px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); padding: 12px 13px; outline: none; }
+    .other-branch {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+      padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
+    }
+    .other-branch h2 { margin-bottom: 8px; }
+    .other-branch p { margin: 0; color: var(--muted); }
+    .contact { padding: 24px 0 88px; background: var(--soft); }
+    .contact-card {
+      padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+      box-shadow: 0 16px 36px rgba(20,20,20,.08);
+    }
+    .lead-form { display: grid; gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lead-form label span.field-label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .field { width: 100%; min-height: 50px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); padding: 12px 13px; outline: none; }
     .field:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 3px rgba(217, 184, 71, .22); }
-    textarea.field { min-height: 84px; resize: vertical; }
-    select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+    textarea.field { min-height: 96px; resize: vertical; }
+    select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
     .form-note { margin: 0; color: var(--muted); font-size: 12px; }
     .form-note a, .consent-check a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
     .consent-check { display: grid; grid-template-columns: 18px 1fr; gap: 9px; align-items: start; color: var(--muted); font-size: 12px; line-height: 1.45; cursor: pointer; }
@@ -187,7 +252,7 @@
     .form-success { display: none; margin-top: 12px; padding: 12px; border-radius: 6px; background: rgba(23, 107, 77, .1); color: var(--green); font-weight: 800; font-size: 14px; }
     .form-success.is-error { background: rgba(150, 29, 26, .12); color: var(--red); }
     .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-    .footer { padding: 54px 0 26px; background: var(--ink); color: rgba(255,255,255,.68); font-size: 13px; }
+    .footer { padding: 54px 0 36px; background: var(--ink); color: rgba(255,255,255,.68); font-size: 13px; }
     .footer-grid { display: grid; grid-template-columns: minmax(220px,.9fr) minmax(280px,1.2fr) minmax(200px,.7fr); gap: 36px; }
     .footer-logo { width: 150px; height: auto; }
     .footer h3 { color: var(--white); font-size: 16px; }
@@ -200,20 +265,29 @@
     .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; margin-top: 28px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.45); }
     .footer-bottom a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .mobile-cta { display: none; }
+    #tu-van { scroll-margin-top: 82px; }
     @media (max-width: 980px) {
-      .hero-grid, .photo-grid, .amenity-grid, .program-grid, .course-facts, .footer-grid { grid-template-columns: 1fr 1fr; }
-      .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .photo-grid, .amenity-grid, .program-grid, .course-facts, .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 780px) {
       .shell { width: min(1160px, calc(100% - 32px)); }
+      .brand-logo { width: 140px; max-height: 32px; }
       .mobile-menu-button { display: inline-grid; place-items: center; }
       .nav > .btn.dark { display: none; }
-      .nav-links { display: none; position: absolute; left: 16px; right: 16px; top: 66px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); background: var(--paper); padding: 10px; box-shadow: var(--shadow); }
+      .nav-links { display: none; position: absolute; left: 16px; right: 16px; top: 67px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); background: var(--paper); padding: 10px; box-shadow: var(--shadow); }
       .nav-links.is-open { display: flex; }
       .nav-links a { padding: 12px; }
-      .hero-grid, .photo-grid, .amenity-grid, .program-grid, .course-facts, .schedule-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
-      .hero-photo img { aspect-ratio: 16 / 10; }
-      body { padding-bottom: 84px; }
+      .hero { min-height: auto; padding: 96px 0 108px; }
+      .hero::before { background: linear-gradient(180deg, rgba(20,20,20,.28) 0%, rgba(20,20,20,.55) 42%, rgba(20,20,20,.86) 100%); }
+      .hero h1 { max-width: none; font-size: clamp(26px, 7.2vw, 34px); }
+      .hero h1 span { white-space: normal; }
+      .hero-lead { font-size: 15px; }
+      .info-bar { grid-template-columns: 1fr; margin-top: 28px; }
+      .info-bar article { padding: 16px 18px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .info-bar article:last-child { border-bottom: 0; }
+      .photo-grid, .amenity-grid, .program-grid, .course-facts, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      body { padding-bottom: 88px; }
+      .footer { padding-bottom: 108px; }
       .mobile-cta {
         position: fixed; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 40;
         display: flex; gap: 6px; padding: 6px; border-radius: 7px; background: rgba(20,20,20,.96);
@@ -221,6 +295,7 @@
       .mobile-cta .btn { flex: 1 1 0; min-width: 0; }
       .lead-form .btn { width: 100%; }
       .footer-bottom { display: grid; }
+      .course-panel, .contact-card, .other-branch { padding: 22px; }
     }
   </style>
   <script type="application/ld+json">
@@ -267,36 +342,38 @@
   <header class="topbar">
     <nav class="shell nav" aria-label="Điều hướng chính">
       <a href="/" aria-label="Victoria Fitness">
-        <picture><source type="image/avif" srcset="/assets/responsive/victoria-logo-dark-480.avif 480w" sizes="178px"><source type="image/webp" srcset="/assets/responsive/victoria-logo-dark-480.webp 480w" sizes="178px"><img data-responsive="true" src="/assets/victoria-logo-dark.png" width="3269" height="649" alt="Victoria Fitness" fetchpriority="high" decoding="async"></picture>
+        <picture><source type="image/avif" srcset="/assets/responsive/victoria-logo-dark-480.avif 480w" sizes="178px"><source type="image/webp" srcset="/assets/responsive/victoria-logo-dark-480.webp 480w" sizes="178px"><img class="brand-logo" data-responsive="true" src="/assets/victoria-logo-dark.png" width="3269" height="649" alt="Victoria Fitness" fetchpriority="high" decoding="async"></picture>
       </a>
       <div class="nav-links">
+        <a href="/">Trang chủ</a>
         <a href="/phong-gym-quan-1">Quận 1</a>
         <a href="/phong-gym-binh-thanh">Bình Thạnh</a>
-        <a href="/khoa-tap-9-tuan">Khóa 9 tuần</a>
-        <a href="/#he-thong">Chi nhánh</a>
+        <a href="/#khoa-9-tuan">Khóa 9 tuần</a>
       </div>
       <button class="mobile-menu-button" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
-      <a class="btn dark" href="#dang-ky">Đăng ký tư vấn</a>
+      <a class="btn dark" href="#tu-van">Đăng ký tư vấn</a>
     </nav>
   </header>
   <main>
     <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="100vw"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="100vw"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="" fetchpriority="high" decoding="async"></picture>
+      </div>
       <div class="shell hero-grid">
-        <div>
-          <div class="eyebrow">Chi nhánh Quận 1</div>
-          <h1>Phòng gym Quận 1 – Victoria Fitness Bùi Thị Xuân</h1>
-          <p class="hero-copy">Victoria Fitness Bùi Thị Xuân là phòng gym tại trung tâm Quận 1, với không gian retro, khu Gym và PT 1:1.</p>
-          <div class="facts">
-            <div class="fact"><b>Địa chỉ</b><span>168B Bùi Thị Xuân, P.Phạm Ngũ Lão, Q.1</span></div>
-            <div class="fact"><b>Giờ mở cửa</b><span>05:30–22:00 hằng ngày</span></div>
-            <div class="fact"><b>Hotline</b><a href="tel:1900299991" data-track-hotline>1900 299 991</a></div>
-          </div>
+        <div class="hero-copy-block">
+          <div class="deal">VICTORIA FITNESS · QUẬN 1</div>
+          <h1><span>Phòng gym Quận 1 –</span><span>Victoria Fitness Bùi Thị Xuân</span></h1>
+          <p class="hero-lead">Phòng gym retro tại trung tâm Quận 1, với khu Gym và PT 1:1.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#dang-ky">Nhận tư vấn</a>
-            <a class="btn dark" href="https://www.google.com/maps/search/?api=1&amp;query=168B%20Bui%20Thi%20Xuan%20Quan%201%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a>
+            <a class="btn primary" href="#tu-van">Nhận tư vấn</a>
+            <a class="btn glass" href="https://www.google.com/maps/search/?api=1&amp;query=168B%20Bui%20Thi%20Xuan%20Quan%201%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a>
           </div>
         </div>
-        <figure class="hero-photo"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="Khu máy tập phong cách retro tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></figure>
+        <div class="info-bar">
+          <article><b>Địa chỉ</b><span>168B Bùi Thị Xuân, P.Phạm Ngũ Lão, Q.1</span></article>
+          <article><b>Giờ mở cửa</b><span>05:30–22:00 hằng ngày</span></article>
+          <article><b>Hotline</b><a href="tel:1900299991" data-track-hotline>1900 299 991</a></article>
+        </div>
       </div>
     </section>
 
@@ -307,12 +384,12 @@
           <p>Ảnh thực tế tại chi nhánh Bùi Thị Xuân, Victoria Fitness.</p>
         </div>
         <div class="photo-grid">
-          <figure class="photo-card portrait"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-04-480.avif 480w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-04-480.webp 480w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-04.jpg" width="789" height="1400" alt="Mặt tiền chi nhánh Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Mặt tiền chi nhánh Bùi Thị Xuân, Quận 1.</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="Khu máy tập phong cách retro tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Khu máy tập mang phong cách retro tại Bùi Thị Xuân.</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-02-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-02-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-02-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-02-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-02.jpg" width="1400" height="933" alt="Khu nghỉ sofa da tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Khu nghỉ với sofa da và đèn vàng tại Bùi Thị Xuân.</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-03-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-03-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-03-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-03-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-03.jpg" width="1400" height="933" alt="Phòng xe đạp tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Phòng xe đạp tại Bùi Thị Xuân.</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-05-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-05-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-05-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-05-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-05.jpg" width="1400" height="933" alt="Khu Cardio tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Khu Cardio tại Bùi Thị Xuân.</figcaption></figure>
-          <figure class="photo-card portrait"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-06-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-06-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-06-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-06-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-06.jpg" width="933" height="1400" alt="Khu locker tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture><figcaption>Khu locker tại Bùi Thị Xuân.</figcaption></figure>
+          <figure class="photo-card storefront"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-04-480.avif 480w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-04-480.webp 480w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-04.jpg" width="789" height="1400" alt="Mặt tiền chi nhánh Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Mặt tiền chi nhánh Bùi Thị Xuân, Quận 1.</figcaption></figure>
+          <figure class="photo-card"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="Khu máy tập phong cách retro tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Khu máy tập mang phong cách retro tại Bùi Thị Xuân.</figcaption></figure>
+          <figure class="photo-card"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-02-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-02-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-02-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-02-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-02.jpg" width="1400" height="933" alt="Khu nghỉ sofa da tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Khu nghỉ với sofa da và đèn vàng tại Bùi Thị Xuân.</figcaption></figure>
+          <figure class="photo-card"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-03-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-03-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-03-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-03-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-03.jpg" width="1400" height="933" alt="Phòng xe đạp tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Phòng xe đạp tại Bùi Thị Xuân.</figcaption></figure>
+          <figure class="photo-card"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-05-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-05-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-05-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-05-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-05.jpg" width="1400" height="933" alt="Khu Cardio tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Khu Cardio tại Bùi Thị Xuân.</figcaption></figure>
+          <figure class="photo-card"><div class="photo-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-06-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-06-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-06-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-06-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-06.jpg" width="933" height="1400" alt="Khu locker tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div><figcaption>Khu locker tại Bùi Thị Xuân.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -342,14 +419,12 @@
         </div>
         <div class="program-grid">
           <article class="program-card">
-            <picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="Khu máy tập phong cách retro tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture>
-            <b>Gym</b>
-            <span>Tập máy, tạ tự do và cardio theo nhịp của bạn, trong giờ mở cửa 05:30–22:00 hằng ngày.</span>
+            <div class="program-frame"><picture><source type="image/avif" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.avif 480w, /assets/responsive/branch-bui-thi-xuan-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/branch-bui-thi-xuan-01-480.webp 480w, /assets/responsive/branch-bui-thi-xuan-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/branch-bui-thi-xuan-01.jpg" width="1400" height="933" alt="Khu máy tập phong cách retro tại Victoria Bùi Thị Xuân" fetchpriority="high" decoding="async"></picture></div>
+            <div class="copy"><b>Gym</b><span>Tập máy, tạ tự do và cardio theo nhịp của bạn, trong giờ mở cửa 05:30–22:00 hằng ngày.</span></div>
           </article>
           <article class="program-card">
-            <picture><source type="image/avif" srcset="/assets/responsive/member-pt-deadlift-480.avif 480w, /assets/responsive/member-pt-deadlift-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/member-pt-deadlift-480.webp 480w, /assets/responsive/member-pt-deadlift-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/member-pt-deadlift.jpg" width="1066" height="1600" alt="Huấn luyện viên Victoria chỉnh tư thế deadlift cho hội viên trong buổi PT 1:1" loading="lazy" decoding="async"></picture>
-            <b>PT 1:1</b>
-            <span>Một HLV theo sát riêng từng buổi, chỉnh kỹ thuật và xây kế hoạch theo thể trạng.</span>
+            <div class="program-frame"><picture><source type="image/avif" srcset="/assets/responsive/member-pt-deadlift-480.avif 480w, /assets/responsive/member-pt-deadlift-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="/assets/responsive/member-pt-deadlift-480.webp 480w, /assets/responsive/member-pt-deadlift-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="/assets/member-pt-deadlift.jpg" width="1066" height="1600" alt="Huấn luyện viên Victoria chỉnh tư thế deadlift cho hội viên trong buổi PT 1:1" fetchpriority="high" decoding="async"></picture></div>
+            <div class="copy"><b>PT 1:1</b><span>Một HLV theo sát riêng từng buổi, chỉnh kỹ thuật và xây kế hoạch theo thể trạng.</span></div>
           </article>
         </div>
       </div>
@@ -358,7 +433,7 @@
     <section class="block">
       <div class="shell">
         <div class="course-panel">
-          <div class="eyebrow" style="color:var(--gold);border-color:rgba(217,184,71,.5);background:rgba(217,184,71,.12)">Khóa tập luyện 9 tuần</div>
+          <div class="course-kicker">Khóa tập luyện 9 tuần</div>
           <h2>Khóa 9 tuần dạy tại chi nhánh này</h2>
           <p>Nhóm nhỏ 3–5 người, 3 buổi/tuần, Bodyweight–Kettlebell hoặc Boxing, có HLV theo sát. Học phí khóa 9 tuần từ 499k/tháng.</p>
           <div class="course-facts">
@@ -366,7 +441,7 @@
             <div class="course-fact"><b>3–5 người / lớp</b><span>HLV vẫn quan sát được kỹ thuật từng người.</span></div>
             <div class="course-fact"><b>3 buổi / tuần</b><span>Lịch tập rõ ràng để dễ duy trì.</span></div>
           </div>
-          <a class="btn primary" href="/khoa-tap-9-tuan">Xem chi tiết khóa 9 tuần</a>
+          <a class="btn primary" href="/#khoa-9-tuan">Xem khóa 9 tuần trên trang chủ</a>
         </div>
       </div>
     </section>
@@ -383,7 +458,7 @@
       </div>
     </section>
 
-    <section class="contact" id="dang-ky">
+    <section class="contact" id="tu-van">
       <div class="shell">
         <div class="section-head">
           <h2>Nhận tư vấn tại Bùi Thị Xuân</h2>
@@ -392,14 +467,14 @@
         <div class="contact-card">
         <form class="lead-form" id="leadForm">
           <div class="form-grid">
-            <label><span class="sr-only">Họ và tên</span><input class="field" id="leadName" name="leadName" type="text" placeholder="Họ và tên" autocomplete="name" required></label>
-            <label><span class="sr-only">Số điện thoại</span><input class="field" id="leadPhone" name="leadPhone" type="tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="numeric" pattern="(?:0[35789][0-9]{8}|\+84[35789][0-9]{8})" title="Nhập số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09" required></label>
-            <label><span class="sr-only">Bạn đang quan tâm</span><select class="field" id="leadInterest" name="leadInterest" required><option value="" selected disabled>Bạn đang quan tâm</option><option>Khóa tập luyện 9 tuần</option><option>PT 1:1</option><option>Chưa rõ, cần tư vấn</option></select></label>
-            <label><span class="sr-only">Chi nhánh</span><select class="field" id="leadBranch" name="leadBranch" required><option value="">Chi nhánh</option><option>Lê Quang Định</option><option selected>Bùi Thị Xuân</option><option>Cần Victoria tư vấn</option></select></label>
-            <label><span class="sr-only">Mục tiêu tập luyện</span><select class="field" id="leadGoal" name="leadGoal" required><option value="" selected disabled>Mục tiêu tập luyện</option><option>Giảm cân</option><option>Tăng cơ · cải thiện vóc dáng</option><option>Cải thiện sức khỏe</option><option>Tập luyện cùng HLV 1:1</option><option>Trải nghiệm Gym trước</option></select></label>
-            <label><span class="sr-only">Khung giờ tư vấn</span><select class="field" id="leadConsultTime" name="leadConsultTime" required><option value="" selected disabled>Khung giờ tư vấn</option><option>08:00 – 11:00</option><option>11:00 – 14:00</option><option>14:00 – 18:00</option><option>18:00 – 21:00</option></select></label>
+            <label><span class="field-label">Họ và tên</span><input class="field" id="leadName" name="leadName" type="text" placeholder="Họ và tên" autocomplete="name" required></label>
+            <label><span class="field-label">Số điện thoại</span><input class="field" id="leadPhone" name="leadPhone" type="tel" placeholder="Số điện thoại" autocomplete="tel" inputmode="numeric" pattern="(?:0[35789][0-9]{8}|\+84[35789][0-9]{8})" title="Nhập số điện thoại Việt Nam gồm 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09" required></label>
+            <label><span class="field-label">Bạn đang quan tâm</span><select class="field" id="leadInterest" name="leadInterest" required><option value="" selected disabled>Bạn đang quan tâm</option><option>Khóa tập luyện 9 tuần</option><option>PT 1:1</option><option>Chưa rõ, cần tư vấn</option></select></label>
+            <label><span class="field-label">Chi nhánh</span><select class="field" id="leadBranch" name="leadBranch" required><option value="">Chi nhánh</option><option>Lê Quang Định</option><option selected>Bùi Thị Xuân</option><option>Cần Victoria tư vấn</option></select></label>
+            <label><span class="field-label">Mục tiêu tập luyện</span><select class="field" id="leadGoal" name="leadGoal" required><option value="" selected disabled>Mục tiêu tập luyện</option><option>Giảm cân</option><option>Tăng cơ · cải thiện vóc dáng</option><option>Cải thiện sức khỏe</option><option>Tập luyện cùng HLV 1:1</option><option>Trải nghiệm Gym trước</option></select></label>
+            <label><span class="field-label">Khung giờ tư vấn</span><select class="field" id="leadConsultTime" name="leadConsultTime" required><option value="" selected disabled>Khung giờ tư vấn</option><option>08:00 – 11:00</option><option>11:00 – 14:00</option><option>14:00 – 18:00</option><option>18:00 – 21:00</option></select></label>
           </div>
-          <label><span class="sr-only">Ghi chú thêm (không bắt buộc)</span><textarea class="field" id="leadNote" name="leadNote" placeholder="Ghi chú thêm (không bắt buộc)"></textarea></label>
+          <label><span class="field-label">Ghi chú thêm (không bắt buộc)</span><textarea class="field" id="leadNote" name="leadNote" placeholder="Ghi chú thêm (không bắt buộc)"></textarea></label>
           <label class="hp-field" aria-hidden="true">Website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
           <p class="form-note">Thông tin được dùng để Victoria liên hệ tư vấn. Mục đích và bên xử lý nằm trong <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>.</p>
           <label class="consent-check"><input type="checkbox" required><span>Tôi đồng ý để Victoria liên hệ tư vấn theo <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>.</span></label>
@@ -414,7 +489,7 @@
     <div class="shell">
       <div class="footer-grid">
         <div>
-          <picture><source type="image/avif" srcset="/assets/responsive/victoria-logo-gold-480.avif 480w" sizes="150px"><source type="image/webp" srcset="/assets/responsive/victoria-logo-gold-480.webp 480w" sizes="150px"><img data-responsive="true" src="/assets/victoria-logo-gold.png" width="3182" height="454" alt="Victoria Fitness" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="/assets/responsive/victoria-logo-gold-480.avif 480w" sizes="150px"><source type="image/webp" srcset="/assets/responsive/victoria-logo-gold-480.webp 480w" sizes="150px"><img class="footer-logo" data-responsive="true" src="/assets/victoria-logo-gold.png" width="3182" height="454" alt="Victoria Fitness" fetchpriority="high" decoding="async"></picture>
           <p>6 năm hoạt động, 2 chi nhánh tại TP.HCM và hơn 1.000 hội viên đã lựa chọn.</p>
           <a class="footer-hotline" href="tel:1900299991" data-track-hotline>1900 299 991</a>
         </div>
@@ -428,7 +503,7 @@
         <div>
           <h3>Kết nối với Victoria</h3>
           <ul class="footer-list" style="margin-bottom:18px">
-            <li><a href="/khoa-tap-9-tuan">Khóa tập luyện 9 tuần</a></li>
+            <li><a href="/#khoa-9-tuan">Khóa tập luyện 9 tuần</a></li>
             <li><a href="/">victoriafitness.vn</a></li>
           </ul>
           <div class="footer-socials">
@@ -442,7 +517,7 @@
     </div>
   </footer>
   <div class="mobile-cta" aria-label="Hành động nhanh trên điện thoại">
-    <a class="btn primary" href="#dang-ky">Nhận tư vấn</a>
+    <a class="btn primary" href="#tu-van">Nhận tư vấn</a>
     <a class="btn dark" data-track-messenger href="https://m.me/victoriafitnesscenter" target="_blank" rel="noopener">Chat tư vấn</a>
   </div>
   <script src="/assets/lead-attribution.js"></script>
@@ -590,6 +665,7 @@
     document.querySelectorAll("[data-track-messenger]").forEach((link) => {
       link.addEventListener("click", () => trackContact("messenger"));
     });
+  
   </script>
 </body>
 </html>

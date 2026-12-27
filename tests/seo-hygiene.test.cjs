@@ -51,9 +51,9 @@ test("worker redirects apex and fails open to assets", async () => {
   const wwwHttp = await handle(new Request("http://www.victoriafitness.vn/phong-gym-quan-1?utm_source=fb"), env);
   assert.equal(wwwHttp.status, 301);
   assert.equal(wwwHttp.headers.get("location"), "https://www.victoriafitness.vn/phong-gym-quan-1?utm_source=fb");
-  const apexHttps = await handle(new Request("https://victoriafitness.vn/khoa-tap-9-tuan?utm_medium=cpc"), env);
+  const apexHttps = await handle(new Request("https://victoriafitness.vn/phong-gym-binh-thanh?utm_medium=cpc"), env);
   assert.equal(apexHttps.status, 301);
-  assert.equal(apexHttps.headers.get("location"), "https://www.victoriafitness.vn/khoa-tap-9-tuan?utm_medium=cpc");
+  assert.equal(apexHttps.headers.get("location"), "https://www.victoriafitness.vn/phong-gym-binh-thanh?utm_medium=cpc");
   const home = await handle(new Request("https://www.victoriafitness.vn/"), env);
   assert.equal(home.status, 200);
   assert.equal(seen.at(-1), "/");
@@ -75,7 +75,8 @@ test("public SEO files", () => {
   assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/phong-gym-quan-1<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/phong-gym-binh-thanh<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/www\.victoriafitness\.vn\/khoa-tap-9-tuan<\/loc>/);
+  assert.equal(sitemap.includes("khoa-tap-9-tuan"), false);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
   assert.match(sitemap, /<lastmod>2026-12-27<\/lastmod>/);
   assert.match(llms, /có 2 chi nhánh tại TP\.HCM/);
   assert.match(llms, /^# Victoria Fitness$/m);
@@ -101,10 +102,11 @@ test("public SEO files", () => {
   assert.match(config, /"not_found_handling": "404-page"/);
 });
 
-test("homepage links to branch and course landing pages and drops leftover Yoga copy", () => {
+test("homepage links to branch landing pages and drops leftover Yoga copy", () => {
   assert.match(html, /href="\/phong-gym-quan-1"/);
   assert.match(html, /href="\/phong-gym-binh-thanh"/);
-  assert.match(html, /href="\/khoa-tap-9-tuan"/);
+  assert.equal(html.includes("/khoa-tap-9-tuan"), false);
+  assert.match(html, /id="khoa-9-tuan"/);
   assert.match(html, /"alternateName": "Victoria Fitness"/);
   assert.equal(html.includes("Victoria Fitness & Yoga"), false);
   assert.equal(html.includes("Victoria Fitness &amp; Yoga"), false);
@@ -115,10 +117,13 @@ test("homepage links to branch and course landing pages and drops leftover Yoga 
   assert.equal(/399\s*k/i.test(html), false);
 });
 
-test("branch and course landing pages publish required SEO fields", () => {
+test("branch landing pages publish required SEO fields", () => {
   const q1 = fs.readFileSync(path.join(root, "public/phong-gym-quan-1.html"), "utf8");
   const bt = fs.readFileSync(path.join(root, "public/phong-gym-binh-thanh.html"), "utf8");
-  const course = fs.readFileSync(path.join(root, "public/khoa-tap-9-tuan.html"), "utf8");
+  const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
+
+  assert.equal(fs.existsSync(path.join(root, "public/khoa-tap-9-tuan.html")), false);
+  assert.equal(llms.includes("khoa-tap-9-tuan"), false);
 
   assert.match(q1, /<title>Phòng gym Quận 1 – Victoria Fitness Bùi Thị Xuân<\/title>/);
   assert.match(q1, /<meta name="description" content="Phòng gym Victoria Fitness tại 168B Bùi Thị Xuân, P\.Phạm Ngũ Lão, Quận 1\. Mở cửa 05:30–22:00 hằng ngày\. Hotline 1900 299 991\.">/);
@@ -131,7 +136,9 @@ test("branch and course landing pages publish required SEO fields", () => {
   assert.match(q1, /"url": "https:\/\/www\.victoriafitness\.vn\/phong-gym-quan-1"/);
   assert.match(q1, /"@type": "BreadcrumbList"/);
   assert.match(q1, /href="\/phong-gym-binh-thanh"/);
-  assert.match(q1, /href="\/khoa-tap-9-tuan"/);
+  assert.match(q1, /href="\/#khoa-9-tuan"/);
+  assert.match(q1, /href="#tu-van"/);
+  assert.match(q1, /class="brand-logo"/);
   assert.match(q1, /từ 499k\/tháng/);
   assert.match(q1, /<option selected>Bùi Thị Xuân<\/option>/);
   assert.match(q1, /name="company_website"/);
@@ -145,38 +152,18 @@ test("branch and course landing pages publish required SEO fields", () => {
   assert.match(bt, /"url": "https:\/\/www\.victoriafitness\.vn\/phong-gym-binh-thanh"/);
   assert.match(bt, /"@type": "BreadcrumbList"/);
   assert.match(bt, /href="\/phong-gym-quan-1"/);
+  assert.match(bt, /href="\/#khoa-9-tuan"/);
   assert.match(bt, /<option selected>Lê Quang Định<\/option>/);
   assert.equal(bt.includes("Phòng Yoga"), false);
   assert.match(bt, /Không gian tập luyện tại Victoria Lê Quang Định/);
 
-  const courseDescription = course.match(/<meta name="description" content="([^"]+)">/)[1];
-  assert.equal(courseDescription.length >= 140 && courseDescription.length <= 155, true);
-  assert.match(course, /<title>Khóa tập luyện 9 tuần \| Victoria Fitness<\/title>/);
-  assert.match(course, /rel="canonical" href="https:\/\/www\.victoriafitness\.vn\/khoa-tap-9-tuan"/);
-  assert.match(course, /3–5 người/);
-  assert.match(course, /3 buổi\/tuần/);
-  assert.match(course, /Bodyweight–Kettlebell/);
-  assert.match(course, /Boxing/);
-  assert.match(course, /06:30/);
-  assert.match(course, /10:00/);
-  assert.match(course, /12:00/);
-  assert.match(course, /15:00/);
-  assert.match(course, /18:30/);
-  assert.match(course, /InBody/);
-  assert.match(course, /80%/);
-  assert.match(course, /từ 499k\/tháng/);
-  assert.equal(course.replaceAll("từ 499k/tháng", "").includes("từ 499k"), false);
-  assert.match(course, /"@type": "Course"/);
-  assert.match(course, /"name": "Victoria Fitness"/);
-  assert.equal(course.includes('"offers"'), false);
-  assert.equal(course.includes('"price"'), false);
-  assert.match(course, /"@type": "BreadcrumbList"/);
-
-  for (const page of [q1, bt, course]) {
+  for (const page of [q1, bt]) {
+    assert.equal(page.includes("/khoa-tap-9-tuan"), false);
     assert.equal(page.includes("Group X"), false);
     assert.equal(/399\s*k/i.test(page), false);
     assert.equal(page.includes("Nguyễn Gia Trí"), false);
     assert.equal(page.includes("9.420.000"), false);
     assert.equal(page.includes("28.600.000"), false);
+    assert.equal(page.replaceAll("từ 499k/tháng", "").includes("từ 499k"), false);
   }
 });
