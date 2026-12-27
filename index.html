@@ -2649,7 +2649,9 @@
     .branch-details { display:grid; gap:8px; margin:0; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); list-style:none; }
     .branch-details li { display:grid; grid-template-columns:72px 1fr; gap:8px; color:var(--ink); font-size:13px; line-height:1.45; }
     .branch-details b { color:var(--muted); font-size:11px; text-transform:uppercase; }
+    .branch-page-link,
     .branch-map-link { color:var(--ink); font-weight:800; text-decoration:none; }
+    .branch-page-link::after { content:" →"; color:var(--gold-dark); }
     .branch-map-link::after { content:" ↗"; color:var(--gold-dark); }
 
     .feedback-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:stretch; }
@@ -3086,12 +3088,14 @@
       .contact-chat .btn,
       #bottomForm .btn { width:100%; }
       .nav > a,
+      .branch-page-link,
       .branch-map-link,
       .contact-hotline,
       .footer-hotline,
       .footer-list a,
       .footer-socials a { min-height:44px; }
       .nav > a,
+      .branch-page-link,
       .branch-map-link,
       .contact-hotline,
       .footer-hotline { display:flex; align-items:center; }
@@ -3149,7 +3153,7 @@
       "@type": "Organization",
       "@id": "https://www.victoriafitness.vn/#organization",
       "name": "Victoria Fitness",
-      "alternateName": "Victoria Fitness & Yoga",
+      "alternateName": "Victoria Fitness",
       "url": "https://www.victoriafitness.vn/",
       "logo": "https://www.victoriafitness.vn/assets/victoria-logo-dark.png",
       "telephone": "1900299991",
@@ -3280,7 +3284,7 @@
       </div>
       <div class="shell hero-grid">
         <div class="campaign-card">
-          <div class="deal">Victoria Fitness &amp; Yoga · TP.HCM</div>
+          <div class="deal">Victoria Fitness · TP.HCM</div>
           <h1 id="hero-title">
             <span class="hero-title-line">Phòng gym</span>
             <span class="hero-title-line">Bình Thạnh &amp; Quận 1</span>
@@ -3371,6 +3375,7 @@
             </div>
             <div class="inline-cta">
               <a class="btn primary" href="#lich-9-tuan">Xem lịch khóa 9 tuần</a>
+              <a class="btn dark" href="/khoa-tap-9-tuan">Xem chi tiết khóa 9 tuần</a>
             </div>
           </div>
 
@@ -3546,12 +3551,12 @@
               <div class="branch-photo-grid">
                 <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-01.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Khu lễ tân tại Lê Quang Định."><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-01-480.avif 480w, assets/responsive/branch-le-quang-dinh-01-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-01-480.webp 480w, assets/responsive/branch-le-quang-dinh-01-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-01.jpg" width="1400" height="1005" alt="Khu lễ tân chi nhánh Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
                 <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-02.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Khu tạ tự do tại Lê Quang Định."><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-02-480.avif 480w, assets/responsive/branch-le-quang-dinh-02-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-02-480.webp 480w, assets/responsive/branch-le-quang-dinh-02-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-02.jpg" width="1400" height="931" alt="Khu tạ tự do tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
-                <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-03.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Phòng Yoga tại Lê Quang Định."><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-03-480.avif 480w, assets/responsive/branch-le-quang-dinh-03-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-03-480.webp 480w, assets/responsive/branch-le-quang-dinh-03-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-03.jpg" width="1400" height="931" alt="Phòng Yoga tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
+                <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-03.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Không gian tập luyện tại Lê Quang Định."><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-03-480.avif 480w, assets/responsive/branch-le-quang-dinh-03-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-03-480.webp 480w, assets/responsive/branch-le-quang-dinh-03-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-03.jpg" width="1400" height="931" alt="Không gian tập luyện tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
                 <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-04.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Khu Cardio tại Lê Quang Định." hidden><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-04-480.avif 480w, assets/responsive/branch-le-quang-dinh-04-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-04-480.webp 480w, assets/responsive/branch-le-quang-dinh-04-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-04.jpg" width="1400" height="931" alt="Khu Cardio tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
                 <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-05.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Khu rack và máy tập tại Lê Quang Định." hidden><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-05-480.avif 480w, assets/responsive/branch-le-quang-dinh-05-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-05-480.webp 480w, assets/responsive/branch-le-quang-dinh-05-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-05.jpg" width="1400" height="932" alt="Khu rack và máy tập tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
                 <button class="branch-photo-button" type="button" data-gallery-group="le-quang-dinh" data-lightbox-src="assets/branch-le-quang-dinh-06.jpg" data-lightbox-title="Lê Quang Định" data-lightbox-caption="Khu locker tại Lê Quang Định." hidden><picture><source type="image/avif" srcset="assets/responsive/branch-le-quang-dinh-06-480.avif 480w, assets/responsive/branch-le-quang-dinh-06-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-le-quang-dinh-06-480.webp 480w, assets/responsive/branch-le-quang-dinh-06-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-le-quang-dinh-06.jpg" width="931" height="1400" alt="Khu locker tại Victoria Lê Quang Định" loading="lazy" decoding="async"></picture></button>
               </div>
-              <div class="branch-card-copy"><small>Quận Bình Thạnh</small><h3>Lê Quang Định</h3><h4>Một khoảng yên giữa nhịp sống thành phố</h4><p>Gỗ, đá và tre tạo nên không gian nhẹ hơn cho những buổi tập cần sự tập trung.</p><ul class="branch-details"><li><b>Giờ tập</b><span>05:30–22:00 hằng ngày</span></li><li><b>Khu tập</b><span>Gym · PT 1:1</span></li></ul><a class="branch-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=329-331%20Le%20Quang%20Dinh%20Binh%20Thanh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a></div>
+              <div class="branch-card-copy"><small>Quận Bình Thạnh</small><h3>Lê Quang Định</h3><h4>Một khoảng yên giữa nhịp sống thành phố</h4><p>Gỗ, đá và tre tạo nên không gian nhẹ hơn cho những buổi tập cần sự tập trung.</p><ul class="branch-details"><li><b>Giờ tập</b><span>05:30–22:00 hằng ngày</span></li><li><b>Khu tập</b><span>Gym · PT 1:1</span></li></ul><a class="branch-page-link" href="/phong-gym-binh-thanh">Xem phòng gym Bình Thạnh</a><a class="branch-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=329-331%20Le%20Quang%20Dinh%20Binh%20Thanh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a></div>
             </article>
             <article class="branch-card" data-branch-card="bui-thi-xuan">
               <div class="branch-photo-grid">
@@ -3562,7 +3567,7 @@
                 <button class="branch-photo-button" type="button" data-gallery-group="bui-thi-xuan" data-lightbox-src="assets/branch-bui-thi-xuan-05.jpg" data-lightbox-title="Bùi Thị Xuân" data-lightbox-caption="Khu Cardio tại Bùi Thị Xuân." hidden><picture><source type="image/avif" srcset="assets/responsive/branch-bui-thi-xuan-05-480.avif 480w, assets/responsive/branch-bui-thi-xuan-05-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-bui-thi-xuan-05-480.webp 480w, assets/responsive/branch-bui-thi-xuan-05-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-bui-thi-xuan-05.jpg" width="1400" height="933" alt="Khu Cardio tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture></button>
                 <button class="branch-photo-button" type="button" data-gallery-group="bui-thi-xuan" data-lightbox-src="assets/branch-bui-thi-xuan-06.jpg" data-lightbox-title="Bùi Thị Xuân" data-lightbox-caption="Khu locker tại Bùi Thị Xuân." hidden><picture><source type="image/avif" srcset="assets/responsive/branch-bui-thi-xuan-06-480.avif 480w, assets/responsive/branch-bui-thi-xuan-06-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/branch-bui-thi-xuan-06-480.webp 480w, assets/responsive/branch-bui-thi-xuan-06-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/branch-bui-thi-xuan-06.jpg" width="933" height="1400" alt="Khu locker tại Victoria Bùi Thị Xuân" loading="lazy" decoding="async"></picture></button>
               </div>
-              <div class="branch-card-copy"><small>Quận 1</small><h3>Bùi Thị Xuân</h3><h4>Retro giữa trung tâm Quận 1</h4><p>Sofa da, ánh đèn vàng và chất 60s–70s tạo nên một Victoria có cá tính hoàn toàn khác.</p><ul class="branch-details"><li><b>Giờ tập</b><span>05:30–22:00 hằng ngày</span></li><li><b>Khu tập</b><span>Gym · PT 1:1</span></li></ul><a class="branch-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=168B%20Bui%20Thi%20Xuan%20Quan%201%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a></div>
+              <div class="branch-card-copy"><small>Quận 1</small><h3>Bùi Thị Xuân</h3><h4>Retro giữa trung tâm Quận 1</h4><p>Sofa da, ánh đèn vàng và chất 60s–70s tạo nên một Victoria có cá tính hoàn toàn khác.</p><ul class="branch-details"><li><b>Giờ tập</b><span>05:30–22:00 hằng ngày</span></li><li><b>Khu tập</b><span>Gym · PT 1:1</span></li></ul><a class="branch-page-link" href="/phong-gym-quan-1">Xem phòng gym Quận 1</a><a class="branch-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=168B%20Bui%20Thi%20Xuan%20Quan%201%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Mở Google Maps</a></div>
             </article>
           </div>
           <!-- TODO: cần Victoria xác nhận giờ mở cửa riêng từng chi nhánh và lịch ngày lễ. -->
@@ -3582,7 +3587,7 @@
 
           <div class="gallery-track amenities-gallery-track" id="gallery-amenities">
             <button class="gallery-card amenity-feature focus-center" type="button" data-gallery-group="amenities" data-lightbox-src="assets/amenity-reception-consultation.jpg" data-lightbox-title="Khu lễ tân & tư vấn" data-lightbox-caption="Không gian đón tiếp và tư vấn để hội viên trao đổi nhu cầu, lựa chọn chương trình và sắp xếp lịch tập phù hợp.">
-              <picture><source type="image/avif" srcset="assets/responsive/amenity-reception-consultation-480.avif 480w, assets/responsive/amenity-reception-consultation-768.avif 768w, assets/responsive/amenity-reception-consultation-1200.avif 1200w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-reception-consultation-480.webp 480w, assets/responsive/amenity-reception-consultation-768.webp 768w, assets/responsive/amenity-reception-consultation-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-reception-consultation.jpg" width="1800" height="1292" alt="Khu lễ tân và tư vấn tại Victoria Fitness & Yoga" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/avif" srcset="assets/responsive/amenity-reception-consultation-480.avif 480w, assets/responsive/amenity-reception-consultation-768.avif 768w, assets/responsive/amenity-reception-consultation-1200.avif 1200w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-reception-consultation-480.webp 480w, assets/responsive/amenity-reception-consultation-768.webp 768w, assets/responsive/amenity-reception-consultation-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-reception-consultation.jpg" width="1800" height="1292" alt="Khu lễ tân và tư vấn tại Victoria Fitness" loading="lazy" decoding="async"></picture>
               <span><b>Khu lễ tân &amp; tư vấn</b><small>Đón tiếp, lắng nghe nhu cầu và hỗ trợ bạn chọn lộ trình phù hợp.</small></span>
             </button>
             <button class="gallery-card amenity-wide focus-center" type="button" data-gallery-group="amenities" data-lightbox-src="assets/amenity-member-lounge.jpg" data-lightbox-title="Không gian chờ & thư giãn" data-lightbox-caption="Khu vực chờ thoáng rộng để hội viên nghỉ ngơi, gặp gỡ và thư giãn trước hoặc sau buổi tập.">
@@ -3590,11 +3595,11 @@
               <span><b>Không gian chờ &amp; thư giãn</b><small>Một khoảng nghỉ thoải mái trước và sau buổi tập.</small></span>
             </button>
             <button class="gallery-card amenity-portrait focus-center" type="button" data-gallery-group="amenities" data-lightbox-src="assets/amenity-red-lockers.jpg" data-lightbox-title="Khu locker sắc đỏ" data-lightbox-caption="Hệ tủ locker nổi bật, giúp hội viên cất giữ tư trang gọn gàng trong thời gian tập luyện.">
-              <picture><source type="image/avif" srcset="assets/responsive/amenity-red-lockers-480.avif 480w, assets/responsive/amenity-red-lockers-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-red-lockers-480.webp 480w, assets/responsive/amenity-red-lockers-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-red-lockers.jpg" width="1199" height="1800" alt="Khu tủ locker màu đỏ tại Victoria Fitness & Yoga" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/avif" srcset="assets/responsive/amenity-red-lockers-480.avif 480w, assets/responsive/amenity-red-lockers-768.avif 768w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-red-lockers-480.webp 480w, assets/responsive/amenity-red-lockers-768.webp 768w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-red-lockers.jpg" width="1199" height="1800" alt="Khu tủ locker màu đỏ tại Victoria Fitness" loading="lazy" decoding="async"></picture>
               <span><b>Locker cá nhân nổi bật</b><small>Cất giữ tư trang gọn gàng trong suốt buổi tập.</small></span>
             </button>
             <button class="gallery-card amenity-wide amenity-recovery focus-center" type="button" data-gallery-group="amenities" data-lightbox-src="assets/amenity-recovery-room.jpg" data-lightbox-title="Khu thư giãn & thả lỏng" data-lightbox-caption="Không gian riêng để hội viên nghỉ ngơi và thả lỏng cơ thể sau buổi tập.">
-              <picture><source type="image/avif" srcset="assets/responsive/amenity-recovery-room-480.avif 480w, assets/responsive/amenity-recovery-room-768.avif 768w, assets/responsive/amenity-recovery-room-1200.avif 1200w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-recovery-room-480.webp 480w, assets/responsive/amenity-recovery-room-768.webp 768w, assets/responsive/amenity-recovery-room-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-recovery-room.jpg" width="1800" height="1199" alt="Khu thư giãn và thả lỏng tại Victoria Fitness & Yoga" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/avif" srcset="assets/responsive/amenity-recovery-room-480.avif 480w, assets/responsive/amenity-recovery-room-768.avif 768w, assets/responsive/amenity-recovery-room-1200.avif 1200w" sizes="(max-width: 780px) 100vw, 720px"><source type="image/webp" srcset="assets/responsive/amenity-recovery-room-480.webp 480w, assets/responsive/amenity-recovery-room-768.webp 768w, assets/responsive/amenity-recovery-room-1200.webp 1200w" sizes="(max-width: 780px) 100vw, 720px"><img data-responsive="true" src="assets/amenity-recovery-room.jpg" width="1800" height="1199" alt="Khu thư giãn và thả lỏng tại Victoria Fitness" loading="lazy" decoding="async"></picture>
               <span><b>Khu thư giãn &amp; thả lỏng</b><small>Không gian yên tĩnh để cơ thể nghỉ ngơi sau vận động.</small></span>
             </button>
           </div>
@@ -3776,7 +3781,7 @@
           </div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© Victoria Fitness &amp; Yoga</span><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><span>Đo chỉ số · Tập có hướng dẫn · Theo dõi theo giai đoạn</span></div>
+      <div class="footer-bottom"><span>© Victoria Fitness</span><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><span>Đo chỉ số · Tập có hướng dẫn · Theo dõi theo giai đoạn</span></div>
     </div>
   </footer>
 

@@ -18,10 +18,14 @@ Cloudflare Workers Builds configuration:
 - Static output: `dist/` (generated; do not edit manually)
 
 The build copies `index.html`, `assets/`, and `public/` into `dist/`.
-`public/` holds `robots.txt`, `sitemap.xml`, `llms.txt`, the 404 page, and the favicon.
-`src/worker.mjs` runs before static assets and 301-redirects `victoriafitness.vn`
-to `https://www.victoriafitness.vn`. If that redirect logic throws, the worker
-serves the static asset anyway. A missing path returns `404.html`.
+`public/` holds `robots.txt`, `sitemap.xml`, `llms.txt`, the 404 page, the favicon,
+and static pages such as `/chinh-sach-bao-mat`, `/phong-gym-quan-1`,
+`/phong-gym-binh-thanh`, and `/khoa-tap-9-tuan`.
+`src/worker.mjs` runs before static assets and 301-redirects any `http://`
+request on `victoriafitness.vn` or `www.victoriafitness.vn`, plus HTTPS apex
+requests, to `https://www.victoriafitness.vn` while keeping the path and query.
+If that redirect logic throws, the worker serves the static asset anyway.
+A missing path returns `404.html`.
 
 `POST /api/lead` on the worker forwards to the existing Google Apps Script webhook
 and returns `{ok:true}` when the script confirms the row, or when the script
